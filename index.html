@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফলাফল পত্র - Private Teaching Center</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --gold: #856404;
+      --gold-light: #d4af37;
+      --bg: #eef1f5;
+      --text: #0f172a;
+    }
+    * { box-sizing: border-box; font-weight: 700; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      font-family: "Noto Sans Bengali", "SolaimanLipi", Arial, sans-serif;
+      color: var(--text);
+    }
+
+    .panel {
+      max-width: 794px;
+      margin: 0 auto 16px;
+      background: #fff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+    .panel h2 { margin: 0 0 6px; color: var(--primary); font-size: 21px; font-weight: 900; text-align: center; }
+    .panel p { margin: 0 0 12px; color: #334155; font-size: 13px; text-align: center; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+    .controls input, .controls select, .controls button {
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 6px;
+    }
+    button.print-btn { background: #1d4ed8; }
+    button.secondary-btn { background: #475569; }
+    button.danger-btn { background: #b91c1c; }
+
+    .media-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      font-size: 13px;
+    }
+    .media-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .thumb { width: 28px; height: 28px; object-fit: contain; border-radius: 4px; background: #fff; border: 1px solid #e2e8f0; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+    .box-form {
+      display: none;
+      margin-top: 14px;
+      border-top: 1px dashed #94a3b8;
+      padding-top: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .form-grid input {
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .sheet {
+      position: relative;
+      max-width: 794px;
+      margin: 0 auto 22px;
+      background: #fff;
+      padding: 28px 32px;
+      border: 6px solid var(--gold);
+      outline: 2px solid var(--gold-light);
+      outline-offset: -12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+    .watermark-logo {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 410px;
+      max-width: 78%;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .content-layer { position: relative; z-index: 1; }
+
+    .header {
+      position: relative;
+      text-align: center;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 10px;
+      min-height: 76px;
+    }
+    .logo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .inst-name { font-size: 28px; font-weight: 900; margin: 0; }
+    .inst-addr { font-size: 12px; color: #334155; margin-top: 3px; }
+    .doc-badge { text-align: center; margin: 12px 0 4px; color: var(--gold); font-weight: 900; font-size: 20px; }
+    .exam-heading { text-align: center; font-size: 17px; font-weight: 800; margin-bottom: 14px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 13px; background: transparent; }
+    th, td { border: 1px solid #94a3b8; padding: 6px 8px; }
+    .info-tbl td.lbl { background: rgba(241, 245, 249, 0.85); font-weight: 800; width: 18%; }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+    .s-box { border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 4px; text-align: center; background: rgba(252, 252, 253, 0.85); }
+    .s-box small { display: block; font-size: 11px; color: #334155; }
+    .s-box strong { font-size: 15px; color: var(--primary); font-weight: 900; }
+
+    .marks-tbl th { background: var(--primary); color: #fff; text-align: center; font-weight: 800; }
+    .marks-tbl td { text-align: center; }
+    .marks-tbl td.left { text-align: left; }
+
+    .bottom-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; margin-top: 8px; }
+    .scale-tbl th { background: #0f172a; color: #fff; font-size: 12px; }
+    .scale-tbl th, .scale-tbl td { padding: 4px 6px; text-align: center; font-size: 12px; }
+
+    .note-box { border: 1px solid #94a3b8; border-radius: 6px; padding: 10px; min-height: 60px; margin-top: 10px; background: rgba(255,255,255,0.7); }
+
+    /* সিগনেচার দাগের উপরে রাখার স্টাইল */
+    .signs {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 28px;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .sign-item {
+      width: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 68px;
+    }
+    .sign-img {
+      height: 40px;
+      max-width: 145px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .sign-line {
+      width: 100%;
+      border-top: 1.5px solid #334155;
+      padding-top: 4px;
+      text-align: center;
+    }
+
+    .pub-date { text-align: center; font-size: 12px; color: #334155; margin-top: 14px; }
+    .msg { text-align: center; color: #b91c1c; font-weight: 800; margin: 16px 0; }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .logo { position: static; margin-bottom: 6px; }
+      .sheet { padding: 18px 14px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .sheet { box-shadow: none; max-width: 100%; page-break-after: always; }
+      .watermark-logo { opacity: 0.08; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="panel no-print">
+    <h2 id="uiTitle">Private Teaching Center</h2>
+    <p>রোল ও স্টুডেন্ট আইডি লিখে রেজাল্ট দেখুন</p>
+
+    <div class="controls">
+      <input type="text" id="rollInput" placeholder="রোল নম্বর" />
+      <input type="text" id="idInput" placeholder="স্টুডেন্ট আইডি" />
+      <select id="examFilter" onchange="searchResult()">
+        <option value="ALL">সব পরীক্ষা</option>
+      </select>
+      <button onclick="searchResult()">ফলাফল দেখুন</button>
+      <button class="print-btn" onclick="window.print()">প্রিন্ট / PDF</button>
+    </div>
+
+    <div class="media-bar">
+      <div class="media-chip">
+        <img id="logoPreview" class="thumb" src="logo.jpg" alt="Logo" onerror="this.style.display='none'" />
+        <label>লোগো: <input type="file" accept="image/*" onchange="uploadMedia(this, 'LOGO')" /></label>
+      </div>
+      <div class="media-chip">
+        <img id="signPreview" class="thumb" src="sign.png" alt="Sign" onerror="this.style.display='none'" />
+        <label>সিগনেচার: <input type="file" accept="image/*" onchange="uploadMedia(this, 'SIGN')" /></label>
+      </div>
+      <button class="secondary-btn" onclick="clearMedia()">ছবি রিসেট</button>
+    </div>
+
+    <div class="tabs">
+      <button class="secondary-btn" onclick="toggleBox('studentBox')">+ শিক্ষার্থী যোগ (একবারই)</button>
+      <button class="secondary-btn" onclick="toggleBox('examBox')">+ পরীক্ষার নম্বর যোগ</button>
+      <button class="danger-btn" onclick="resetAll()">ডেটা রিসেট</button>
+    </div>
+
+    <div class="box-form" id="studentBox">
+      <div class="form-grid">
+        <input id="sRoll" placeholder="রোল (যেমন: 8)" />
+        <input id="sId" placeholder="আইডি (যেমন: 112488)" />
+        <input id="sName" placeholder="শিক্ষার্থীর নাম" />
+        <input id="sBatch" placeholder="ব্যাচ/শ্রেণি (যেমন: SSC ব্যাচ - ২০২৭)" />
+        <input id="sSession" placeholder="শিক্ষাবর্ষ" value="—" />
+      </div>
+      <div class="controls"><button onclick="addStudent()">শিক্ষার্থী সেভ করুন</button></div>
+    </div>
+
+    <div class="box-form" id="examBox">
+      <div class="form-grid">
+        <input id="eTitle" placeholder="পরীক্ষার নাম" value="এসএসসি মূল্যায়ন পরীক্ষা - ২০২৭" />
+        <input id="eDate" placeholder="তারিখ" value="২৮ ডিসেম্বর ২০২৬" />
+        <input id="eSubject" placeholder="বিষয় ও অধ্যায় (যেমন: ICT MCQ অধ্যায় ৩+৪)" />
+        <input id="eFull" type="number" placeholder="পূর্ণ নম্বর (যেমন: 25)" />
+        <input id="eRoll" placeholder="রোল নম্বর" />
+        <input id="eId" placeholder="স্টুডেন্ট আইডি" />
+        <input id="eObt" type="number" placeholder="প্রাপ্ত নম্বর" />
+        <input id="eAttP" type="number" placeholder="উপস্থিত দিন" value="5" />
+        <input id="eAttT" type="number" placeholder="মোট দিন" value="6" />
+        <input id="eRemark" placeholder="মন্তব্য" value="উত্তম" />
+        <input id="eNote" placeholder="শিক্ষকের মন্তব্য (ঐচ্ছিক)" />
+      </div>
+      <div class="controls"><button onclick="addExamMark()">নম্বর সেভ করুন</button></div>
+    </div>
+  </div>
+
+  <div id="output"></div>
+
+  <script>
+    const CONFIG = {
+      instituteName: "Private Teaching Center",
+      address: "চন্ডিপুর, কুড়ুলগাছি, দামুড়হুদা, চুয়াডাঙ্গা<br>ফোন: ০১৯৬৫০৫৯৩৬৩",
+      logoUrl: "logo.jpg",
+      adminSignUrl: "sign.png",
+      publishDate: "২৮ ডিসেম্বর ২০২৬"
+    };
+
+    const KEY_LOGO = "PTC_CUSTOM_LOGO_V1";
+    const KEY_SIGN = "PTC_CUSTOM_SIGN_V1";
+
+    function applySavedMedia() {
+      const savedLogo = localStorage.getItem(KEY_LOGO);
+      const savedSign = localStorage.getItem(KEY_SIGN);
+      if (savedLogo) CONFIG.logoUrl = savedLogo;
+      if (savedSign) CONFIG.adminSignUrl = savedSign;
+
+      const lp = document.getElementById("logoPreview");
+      const sp = document.getElementById("signPreview");
+      if (lp && CONFIG.logoUrl) { lp.src = CONFIG.logoUrl; lp.style.display = "inline-block"; }
+      if (sp && CONFIG.adminSignUrl) { sp.src = CONFIG.adminSignUrl; sp.style.display = "inline-block"; }
+    }
+
+    function uploadMedia(input, type) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        if (type === "LOGO") {
+          localStorage.setItem(KEY_LOGO, reader.result);
+          CONFIG.logoUrl = reader.result;
+        } else {
+          localStorage.setItem(KEY_SIGN, reader.result);
+          CONFIG.adminSignUrl = reader.result;
+        }
+        applySavedMedia();
+        if (document.getElementById("output").innerHTML.trim()) searchResult();
+        alert((type === "LOGO" ? "লোগো" : "সিগনেচার") + " সেভ হয়েছে!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearMedia() {
+      localStorage.removeItem(KEY_LOGO);
+      localStorage.removeItem(KEY_SIGN);
+      CONFIG.logoUrl = "logo.jpg";
+      CONFIG.adminSignUrl = "sign.png";
+      applySavedMedia();
+      if (document.getElementById("output").innerHTML.trim()) searchResult();
+    }
+
+    const DEFAULT_STUDENTS = [
+      { roll: "8", studentId: "112488", name: "সুরমা", batchClass: "SSC ব্যাচ - ২০২৭ · দশম শ্রেণি", session: "—" }
+    ];
+
+    const DEFAULT_EXAMS = [
+      {
+        examTitle: "এসএসসি মূল্যায়ন পরীক্ষা - ২০২৭",
+        examDate: "২৭ ডিসেম্বর ২০২৬",
+        subject: "ICT MCQ (অধ্যায় ৩+৪)",
+        fullMarks: 25,
+        attendanceTotal: 6,
+        marks: [
+          { roll: "8", studentId: "112488", obtained: 16, present: 5, remark: "উত্তম", note: "" }
+        ]
+      }
+    ];
+
+    const KEY_S = "PTC_MASTER_STUDENTS_V1";
+    const KEY_E = "PTC_MASTER_EXAMS_V1";
+
+    let STUDENTS = JSON.parse(localStorage.getItem(KEY_S) || "null") || DEFAULT_STUDENTS.slice();
+    let EXAMS = JSON.parse(localStorage.getItem(KEY_E) || "null") || DEFAULT_EXAMS.slice();
+
+    function toBn(val) {
+      const map = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
+      return String(val).replace(/[0-9]/g, d => map[d]);
+    }
+    function toEn(str) {
+      const map = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+      return String(str || "").replace(/[০-৯]/g, d => map[d]).trim();
+    }
+    function getGrade(pct) {
+      if (pct >= 80) return { grade: "A+", gpa: 5.00 };
+      if (pct >= 70) return { grade: "A",  gpa: 4.00 };
+      if (pct >= 60) return { grade: "A-", gpa: 3.50 };
+      if (pct >= 50) return { grade: "B",  gpa: 3.00 };
+      if (pct >= 40) return { grade: "C",  gpa: 2.00 };
+      if (pct >= 33) return { grade: "D",  gpa: 1.00 };
+      return { grade: "F", gpa: 0.00 };
+    }
+
+    function toggleBox(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === "block") ? "none" : "block";
+    }
+
+    function refreshExamsDropdown() {
+      const sel = document.getElementById("examFilter");
+      const cur = sel.value || "ALL";
+      const titles = [...new Set(EXAMS.map(e => e.examTitle))];
+      sel.innerHTML = `<option value="ALL">সব পরীক্ষা</option>` + titles.map(t => `<option value="${t}">${t}</option>`).join("");
+      if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    }
+
+    function addStudent() {
+      const roll = toEn(document.getElementById("sRoll").value);
+      const sid = toEn(document.getElementById("sId").value);
+      const name = document.getElementById("sName").value.trim();
+      const batch = document.getElementById("sBatch").value.trim() || "SSC ব্যাচ - ২০২৭";
+      const session = document.getElementById("sSession").value.trim() || "—";
+      if (!roll || !sid || !name) return alert("রোল, আইডি ও নাম দিন।");
+
+      const exists = STUDENTS.find(s => toEn(s.roll) === roll && toEn(s.studentId) === sid);
+      if (exists) {
+        exists.name = name; exists.batchClass = batch; exists.session = session;
+      } else {
+        STUDENTS.push({ roll, studentId: sid, name, batchClass: batch, session });
+      }
+      localStorage.setItem(KEY_S, JSON.stringify(STUDENTS));
+      alert("শিক্ষার্থী সেভ হয়েছে!");
+    }
+
+    function addExamMark() {
+      const title = document.getElementById("eTitle").value.trim();
+      const date = document.getElementById("eDate").value.trim();
+      const subject = document.getElementById("eSubject").value.trim();
+      const full = Number(document.getElementById("eFull").value || 0);
+      const roll = toEn(document.getElementById("eRoll").value);
+      const sid = toEn(document.getElementById("eId").value);
+      const obt = Number(document.getElementById("eObt").value || 0);
+      const present = Number(document.getElementById("eAttP").value || 0);
+      const attTotal = Number(document.getElementById("eAttT").value || 0);
+      const remark = document.getElementById("eRemark").value.trim() || "উত্তম";
+      const note = document.getElementById("eNote").value.trim();
+
+      if (!title || !subject || full <= 0 || !roll || !sid) return alert("পরীক্ষা, বিষয়, পূর্ণ নম্বর, রোল ও আইডি দিন।");
+
+      let exam = EXAMS.find(e => e.examTitle === title && e.subject === subject);
+      if (!exam) {
+        exam = { examTitle: title, examDate: date, subject, fullMarks: full, attendanceTotal: attTotal, marks: [] };
+        EXAMS.push(exam);
+      }
+      exam.marks = exam.marks.filter(m => !(toEn(m.roll) === roll && toEn(m.studentId) === sid));
+      exam.marks.push({ roll, studentId: sid, obtained: obt, present, remark, note });
+
+      localStorage.setItem(KEY_E, JSON.stringify(EXAMS));
+      refreshExamsDropdown();
+      document.getElementById("rollInput").value = roll;
+      document.getElementById("idInput").value = sid;
+      searchResult();
+      alert("নম্বর সেভ হয়েছে!");
+    }
+
+    function resetAll() {
+      localStorage.removeItem(KEY_S);
+      localStorage.removeItem(KEY_E);
+      STUDENTS = DEFAULT_STUDENTS.slice();
+      EXAMS = DEFAULT_EXAMS.slice();
+      refreshExamsDropdown();
+      document.getElementById("output").innerHTML = "";
+      alert("ডেটা রিসেট হয়েছে।");
+    }
+
+    function searchResult() {
+      const roll = toEn(document.getElementById("rollInput").value);
+      const sid = toEn(document.getElementById("idInput").value);
+      const filter = document.getElementById("examFilter").value;
+      const out = document.getElementById("output");
+
+      if (!roll || !sid) {
+        out.innerHTML = `<div class="msg">রোল নম্বর ও স্টুডেন্ট আইডি উভয়ই লিখুন।</div>`;
+        return;
+      }
+
+      const student = STUDENTS.find(s => toEn(s.roll) === roll && toEn(s.studentId) === sid);
+      if (!student) {
+        out.innerHTML = `<div class="msg">এই রোল ও আইডির কোনো শিক্ষার্থী পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      const matchingExams = EXAMS.filter(e =>
+        (filter === "ALL" || e.examTitle === filter) &&
+        e.marks.some(m => toEn(m.roll) === roll && toEn(m.studentId) === sid)
+      );
+
+      if (matchingExams.length === 0) {
+        out.innerHTML = `<div class="msg">এই শিক্ষার্থীর কোনো পরীক্ষার নম্বর এখনো যোগ করা হয়নি।</div>`;
+        return;
+      }
+
+      out.innerHTML = matchingExams.map(exam => {
+        const markObj = exam.marks.find(m => toEn(m.roll) === roll && toEn(m.studentId) === sid);
+        const full = Number(exam.fullMarks || 0);
+        const obt = Number(markObj.obtained || 0);
+        const pct = full > 0 ? (obt / full) * 100 : 0;
+        const g = getGrade(pct);
+        const highest = Math.max(...exam.marks.map(m => Number(m.obtained || 0)));
+        const sortedTotals = exam.marks.map(m => Number(m.obtained || 0)).sort((a, b) => b - a);
+        const rank = sortedTotals.indexOf(obt) + 1;
+        const attTotal = Number(exam.attendanceTotal || 0);
+        const attP = Number(markObj.present || 0);
+        const attPct = attTotal > 0 ? Math.round((attP / attTotal) * 100) : 0;
+        const statusText = pct < 33 ? "উত্তীর্ণ (একটি বিষয়ে অকৃতকার্য)" : "উত্তীর্ণ";
+
+        return `
+          <div class="sheet">
+            <img class="watermark-logo" src="${CONFIG.logoUrl}" alt="Watermark Logo" onerror="this.style.display='none'" />
+            <div class="content-layer">
+              <div class="header">
+                <img class="logo" src="${CONFIG.logoUrl}" alt="Logo" onerror="this.style.display='none'" />
+                <h1 class="inst-name">${CONFIG.instituteName}</h1>
+                <div class="inst-addr">${CONFIG.address}</div>
+              </div>
+              <div class="doc-badge">◆ ফলাফল পত্র ◆</div>
+              <div class="exam-heading">${exam.examTitle} · ${exam.examDate}</div>
+
+              <table class="info-tbl">
+                <tr><td class="lbl">শিক্ষার্থীর নাম</td><td colspan="3">${student.name}</td></tr>
+                <tr><td class="lbl">ব্যাচ</td><td>${student.batchClass}</td><td class="lbl">রোল</td><td>${toBn(student.roll)}</td></tr>
+                <tr><td class="lbl">শিক্ষার্থী আইডি</td><td>${toBn(student.studentId)}</td><td class="lbl">শিক্ষাবর্ষ</td><td>${student.session}</td></tr>
+              </table>
+
+              <div class="summary-grid">
+                <div class="s-box"><small>শতকরা</small><strong>${toBn(pct.toFixed(0))}%</strong></div>
+                <div class="s-box"><small>গ্রেড</small><strong>${g.grade}</strong></div>
+                <div class="s-box"><small>মোট নম্বর</small><strong>${toBn(obt)}/${toBn(full)}</strong></div>
+                <div class="s-box"><small>মেধাক্রম</small><strong>${toBn(rank)}/${toBn(exam.marks.length)}</strong></div>
+                <div class="s-box"><small>ফলাফল</small><strong>${statusText}</strong></div>
+              </div>
+
+              <table class="marks-tbl">
+                <thead>
+                  <tr><th>ক্রম</th><th>বিষয়</th><th>পূর্ণ নম্বর</th><th>শ্রেণিতে সর্বোচ্চ</th><th>প্রাপ্ত নম্বর</th><th>গ্রেড</th><th>গ্রেড পয়েন্ট</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>${toBn(1)}</td>
+                    <td class="left">${exam.subject}</td>
+                    <td>${toBn(full)}</td>
+                    <td>${toBn(highest)}</td>
+                    <td>${toBn(obt)}</td>
+                    <td>${g.grade}</td>
+                    <td>${toBn(g.gpa.toFixed(2))}</td>
+                  </tr>
+                  <tr style="font-weight:900; background:rgba(241,245,249,0.9);">
+                    <td colspan="2" class="left">মোট</td>
+                    <td>${toBn(full)}</td>
+                    <td>${toBn(highest)}</td>
+                    <td>${toBn(obt)}</td>
+                    <td>${g.grade}</td>
+                    <td>${toBn(g.gpa.toFixed(2))}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="bottom-grid">
+                <table>
+                  <tr><th>ফলাফল</th><td>${statusText}</td></tr>
+                  <tr><th>উপস্থিতি</th><td>${toBn(attP)} / ${toBn(attTotal)} দিন (${toBn(attPct)}%)</td></tr>
+                  <tr><th>শ্রেণিতে সর্বোচ্চ মোট</th><td>${toBn(highest)}</td></tr>
+                  <tr><th>মন্তব্য</th><td>${markObj.remark || ""}</td></tr>
+                </table>
+                <table class="scale-tbl">
+                  <tr><th>নম্বর (%)</th><th>গ্রেড</th><th>পয়েন্ট</th></tr>
+                  <tr><td>৮০–১০০</td><td>A+</td><td>৫.০০</td></tr>
+                  <tr><td>৭০–৭৯</td><td>A</td><td>৪.০০</td></tr>
+                  <tr><td>৬০–৬৯</td><td>A-</td><td>৩.৫০</td></tr>
+                  <tr><td>৫০–৫৯</td><td>B</td><td>৩.০০</td></tr>
+                  <tr><td>৪০–৪৯</td><td>C</td><td>২.০০</td></tr>
+                  <tr><td>৩৩–৩৯</td><td>D</td><td>১.০০</td></tr>
+                  <tr><td>০–৩২</td><td>F</td><td>০.০০</td></tr>
+                </table>
+              </div>
+
+              <div class="note-box">
+                <small style="color:#334155;">শ্রেণিশিক্ষকের মন্তব্য</small>
+                <div style="margin-top:4px;">${markObj.note || ""}</div>
+              </div>
+
+              <div class="signs">
+                <div class="sign-item">
+                  <div class="sign-line">অভিভাবক</div>
+                </div>
+                <div class="sign-item">
+                  <div class="sign-line">শিক্ষক</div>
+                </div>
+                <div class="sign-item">
+                  ${CONFIG.adminSignUrl ? `<img class="sign-img" src="${CONFIG.adminSignUrl}" alt="Sign" onerror="this.style.display='none'" />` : ""}
+                  <div class="sign-line">ADMIN</div>
+                </div>
+              </div>
+              <div class="pub-date">প্রকাশের তারিখ: ${CONFIG.publishDate}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("uiTitle").textContent = CONFIG.instituteName;
+    applySavedMedia();
+    refreshExamsDropdown();
+  </script>
+</body>
+</html>
